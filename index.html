@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copper LPBF RFQ Readiness Guide | Engineering Checklist</title>
+  <meta name="description" content="A practical engineering checklist for pure copper and CuCrZr LPBF projects covering material choice, internal channels, post-processing, inspection, and RFQ inputs.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://cocmo1024.github.io/copper-lpbf-rfq-guide/">
+  <meta property="og:title" content="Copper LPBF RFQ Readiness Guide">
+  <meta property="og:description" content="A practical decision matrix and RFQ checklist for pure copper and CuCrZr additive manufacturing projects.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cocmo1024.github.io/copper-lpbf-rfq-guide/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #56616c;
+      --line: #d8dee4;
+      --paper: #ffffff;
+      --wash: #f5f7f9;
+      --copper: #a94f24;
+      --copper-dark: #743316;
+      --blue: #164e78;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    a:hover { color: var(--copper-dark); }
+    .topbar {
+      background: #101820;
+      color: #fff;
+      border-bottom: 4px solid var(--copper);
+    }
+    .topbar-inner, main, footer {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+    }
+    .brand { font-weight: 750; letter-spacing: .03em; }
+    .topbar a { color: #fff; text-decoration: none; }
+    nav { display: flex; gap: 18px; font-size: .93rem; }
+    .hero {
+      margin: 36px 0 22px;
+      padding: clamp(28px, 5vw, 58px);
+      background: linear-gradient(125deg, #fff 0%, #fff 66%, #f2e4dc 100%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 16px 45px rgba(16, 24, 32, .07);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--copper-dark);
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: .78rem;
+    }
+    h1 { max-width: 850px; margin: 0; font-size: clamp(2rem, 5vw, 3.55rem); line-height: 1.08; }
+    .lede { max-width: 800px; margin: 20px 0 0; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-block;
+      padding: 11px 16px;
+      border: 1px solid var(--copper-dark);
+      border-radius: 7px;
+      background: var(--copper-dark);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .button.secondary { background: #fff; color: var(--copper-dark); }
+    section {
+      margin: 22px 0;
+      padding: clamp(22px, 4vw, 38px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    h2 { margin: 0 0 12px; font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { margin: 24px 0 6px; }
+    p { margin: 10px 0; }
+    .note {
+      margin: 18px 0;
+      padding: 15px 17px;
+      border-left: 4px solid var(--copper);
+      background: #fff8f3;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcfd; }
+    .card h3 { margin-top: 0; }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: .94rem; }
+    th, td { padding: 12px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: #eef2f5; font-size: .83rem; text-transform: uppercase; letter-spacing: .035em; }
+    td:first-child { font-weight: 700; }
+    ul, ol { padding-left: 1.25rem; }
+    li + li { margin-top: 6px; }
+    .checklist { columns: 2; column-gap: 36px; }
+    .checklist li { break-inside: avoid; margin-bottom: 7px; }
+    footer { padding: 34px 0 50px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .checklist { columns: 1; }
+      nav { display: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Copper LPBF RFQ Readiness Guide",
+    "description": "A practical engineering checklist for pure copper and CuCrZr LPBF projects.",
+    "author": {"@type": "Person", "name": "Walter Chen"},
+    "publisher": {"@type": "Organization", "name": "Suzhou Como Precision Materials Co., Ltd.", "url": "https://copper3dp.com/"},
+    "mainEntityOfPage": "https://cocmo1024.github.io/copper-lpbf-rfq-guide/"
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Copper LPBF Engineering Notes</a>
+      <nav aria-label="On-page navigation">
+        <a href="#decisions">Decision matrix</a>
+        <a href="#process">Process chain</a>
+        <a href="#rfq">RFQ checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article>
+      <header class="hero">
+        <p class="eyebrow">Independent engineering resource</p>
+        <h1>Copper LPBF RFQ Readiness Guide</h1>
+        <p class="lede">A compact framework for turning a promising copper additive-manufacturing concept into a reviewable package. It is intended for thermal, electrical, RF, vacuum, tooling, and fluid-handling components made in pure copper or precipitation-hardenable copper alloys.</p>
+        <div class="actions">
+          <a class="button" href="#rfq">Use the RFQ checklist</a>
+          <a class="button secondary" href="https://copper3dp.com/" target="_blank" rel="noopener">Review copper AM capabilities</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="scope-heading">
+        <h2 id="scope-heading">Start with the performance requirement</h2>
+        <p>“Copper” is not a complete material specification. A sound project begins with the performance that matters after printing and post-processing: electrical or thermal conductivity, strength at temperature, pressure integrity, vacuum compatibility, channel cleanliness, dimensional stability, or a defined combination of these.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Pure copper</h3>
+            <p>Usually considered when conductivity dominates. The RFQ should define the minimum acceptable conductivity and the test method, not simply ask for the highest possible value.</p>
+          </div>
+          <div class="card">
+            <h3>CuCrZr / CuCr1Zr</h3>
+            <p>Often evaluated when strength, fatigue resistance, or dimensional stability must be balanced with useful conductivity. Heat treatment is part of the material definition.</p>
+          </div>
+          <div class="card">
+            <h3>Geometry and process</h3>
+            <p>Alloy, orientation, channel layout, support strategy, heat treatment, machining, and inspection should be reviewed as one process chain rather than separate purchasing steps.</p>
+          </div>
+        </div>
+        <div class="note"><strong>Project rule:</strong> values from a generic data sheet are screening inputs. Acceptance values should be tied to the selected powder, machine route, build orientation, coupon plan, heat treatment, and test method.</div>
+      </section>
+
+      <section id="decisions" aria-labelledby="decisions-heading">
+        <h2 id="decisions-heading">Seven decisions to close before quotation</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Decision</th><th>What engineering should define</th><th>Why it affects the route</th><th>Useful RFQ evidence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Material basis</td><td>Pure copper, CuCrZr/CuCr1Zr, or property-led alternative.</td><td>Changes laser strategy, heat treatment, final conductivity, strength, and cost.</td><td>Alloy designation plus minimum conductivity and mechanical-property targets.</td></tr>
+              <tr><td>2. Functional surfaces</td><td>Datums, sealing faces, electrical contacts, bores, threads, and optical/RF-critical features.</td><td>Determines machining stock, support placement, build orientation, and inspection access.</td><td>Controlled drawing with datum scheme and surface-finish symbols.</td></tr>
+              <tr><td>3. Internal channels</td><td>Minimum passages, bends, manifolds, powder-exit paths, pressure, fluid, and cleanliness criteria.</td><td>Unremovable powder or uninspectable restrictions can make a printable shape unusable.</td><td>Section views, transparent CAD, flow/pressure requirements, and cleaning acceptance.</td></tr>
+              <tr><td>4. Joining strategy</td><td>One-piece build versus printed sections, brazing, welding, threaded connections, or mechanical assembly.</td><td>Affects leak risk, serviceability, envelope limits, and qualification effort.</td><td>Joint standard, filler restrictions, allowable heat input, and leak-test boundary.</td></tr>
+              <tr><td>5. Thermal history</td><td>Stress relief, solution treatment, aging, HIP if applicable, and sequence relative to machining.</td><td>Controls residual stress, strength, conductivity, distortion, and rework risk.</td><td>Required final properties and any prohibited thermal exposure.</td></tr>
+              <tr><td>6. Inspection plan</td><td>Dimensional inspection, CT, pressure/leak, conductivity, hardness, chemistry, surface, and cleanliness checks.</td><td>Inspection access and acceptance thresholds can change the design and manufacturing plan.</td><td>Characteristic list, sampling plan, report format, and governing test standards.</td></tr>
+              <tr><td>7. Commercial boundary</td><td>Prototype or production intent, quantity, delivery destination, Incoterm, documentation, and schedule.</td><td>Determines setup allocation, qualification depth, packaging, and export coordination.</td><td>Quantity by revision, target date, ship-to country, and required certificates.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="channels-heading">
+        <h2 id="channels-heading">Internal-channel review</h2>
+        <p>Internal channels are one of the strongest reasons to use copper LPBF and one of the most common sources of avoidable redesign. A model should be reviewed for manufacturing, cleaning, inspection, and use—not just flow simulation.</p>
+        <ul>
+          <li>Provide purposeful powder-removal and cleaning access; do not assume every blind branch can be cleared.</li>
+          <li>Flag channel sections that cannot be directly probed, visually inspected, or reached by conventional cleaning tools.</li>
+          <li>State the working fluid, operating and proof pressures, temperature range, allowable pressure drop, and leak criterion.</li>
+          <li>Define whether surface condition is as-built, chemically treated, mechanically finished, or flow-finished.</li>
+          <li>Include sacrificial witness features or representative coupons when destructive verification is needed.</li>
+          <li>Plan plugs, manifolds, threaded interfaces, and sealing faces with the final machining and joining sequence in mind.</li>
+        </ul>
+      </section>
+
+      <section id="process" aria-labelledby="process-heading">
+        <h2 id="process-heading">Treat the process chain as one controlled route</h2>
+        <ol>
+          <li><strong>Feasibility and build planning:</strong> confirm the property target, orientation, support concept, distortion risks, powder-removal strategy, and downstream reference features.</li>
+          <li><strong>LPBF production:</strong> use an agreed material and parameter route with appropriate build records and coupons.</li>
+          <li><strong>Powder removal and cleaning:</strong> document the method for internal passages and define any cleanliness verification.</li>
+          <li><strong>Thermal processing:</strong> sequence stress relief, solution treatment, aging, or other approved steps against property and distortion requirements.</li>
+          <li><strong>Machining and finishing:</strong> finish functional datums, sealing faces, bores, threads, and contact surfaces from intentional machining stock.</li>
+          <li><strong>Inspection and testing:</strong> close dimensional, material-property, pressure/leak, CT, surface, and documentation requirements before shipment.</li>
+        </ol>
+        <p>For projects that need an external feasibility review, <a href="https://copper3dp.com/rfq/" target="_blank" rel="noopener">COPPER 3DP’s copper additive manufacturing RFQ page</a> lists the files and engineering inputs used to scope a quotation.</p>
+      </section>
+
+      <section id="rfq" aria-labelledby="rfq-heading">
+        <h2 id="rfq-heading">Review-ready RFQ checklist</h2>
+        <p>Attach the latest controlled revision and make unknowns explicit. A short, complete package normally moves faster than a long email with missing acceptance criteria.</p>
+        <ul class="checklist">
+          <li>Native STEP model or neutral solid CAD</li>
+          <li>Controlled 2D drawing and revision</li>
+          <li>Material designation or property-led requirement</li>
+          <li>Minimum conductivity and test method</li>
+          <li>Mechanical-property targets, if critical</li>
+          <li>Critical dimensions, datums, and tolerances</li>
+          <li>Functional and sealing surfaces</li>
+          <li>Machining allowances and prohibited geometry changes</li>
+          <li>Internal-channel map and cleaning access</li>
+          <li>Working fluid, temperature, flow, and pressure</li>
+          <li>Proof pressure and leak-rate acceptance</li>
+          <li>Heat-treatment and hardness requirements</li>
+          <li>Surface-finish requirements by feature</li>
+          <li>CT, dimensional, material, and report requirements</li>
+          <li>Prototype and production quantities</li>
+          <li>Destination, schedule, packaging, and certificates</li>
+        </ul>
+        <div class="note"><strong>Keep the acceptance plan proportional.</strong> A prototype used for fit and flow learning may need a different evidence package from a flight, semiconductor, vacuum, medical, or pressure-boundary component. State the intended use so the quotation does not assume the wrong qualification level.</div>
+      </section>
+
+      <section aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Scope and limitations</h2>
+        <p>This guide is a pre-quotation aid, not a process specification or a substitute for application-specific engineering approval. Final limits depend on the material, powder lot, machine configuration, parameter set, build orientation, geometry, post-processing route, inspection method, and supplier qualification status.</p>
+        <p>Maintained by Walter Chen, founder of Suzhou Como Precision Materials Co., Ltd. Questions or corrections can be sent to <a href="mailto:info@szcomo.com">info@szcomo.com</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>Last reviewed: July 2026 · Engineering reference for copper additive manufacturing project preparation.</p>
+  </footer>
+</body>
+</html>
